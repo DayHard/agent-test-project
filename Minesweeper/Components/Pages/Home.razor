@@ -1,0 +1,136 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Сапёр</PageTitle>
+
+<div class="minesweeper">
+    <header class="minesweeper-header">
+        <h1>Сапёр</h1>
+        <div class="minesweeper-controls">
+            <label>
+                Сложность
+                <select @bind="SelectedDifficulty" @bind:after="StartNewGame">
+                    @foreach (var level in Difficulties)
+                    {
+                        <option value="@level.Key">@level.Value.Label</option>
+                    }
+                </select>
+            </label>
+            <button type="button" class="btn-new-game" @onclick="StartNewGame">Новая игра</button>
+        </div>
+    </header>
+
+    <div class="minesweeper-status">
+        <span class="counter">@RemainingMinesDisplay</span>
+        <span class="status-message">@StatusMessage</span>
+        <span class="counter">@FlagCountDisplay</span>
+    </div>
+
+    <div class="board" style="@BoardStyle">
+        @for (var row = 0; row < _game.Rows; row++)
+        {
+            @for (var col = 0; col < _game.Cols; col++)
+            {
+                var r = row;
+                var c = col;
+                var cell = _game.Board[r, c];
+
+                <button type="button"
+                        class="cell @GetCellClass(cell)"
+                        @onclick="() => OnCellClick(r, c)"
+                        @oncontextmenu="(e) => OnCellRightClick(e, r, c)"
+                        @oncontextmenu:preventDefault="true">
+                    @GetCellContent(cell)
+                </button>
+            }
+        }
+    </div>
+
+    <p class="hint">ЛКМ — открыть ячейку, ПКМ — поставить флаг</p>
+</div>
+
+@code {
+    private sealed record Difficulty(string Label, int Rows, int Cols, int Mines);
+
+    private static readonly Dictionary<string, Difficulty> Difficulties = new()
+    {
+        ["beginner"] = new("Новичок (9×9)", 9, 9, 10),
+        ["intermediate"] = new("Любитель (16×16)", 16, 16, 40),
+        ["expert"] = new("Профи (16×30)", 16, 30, 99)
+    };
+
+    private string SelectedDifficulty { get; set; } = "beginner";
+    private MinesweeperGame _game = CreateGame("beginner");
+
+    private string BoardStyle => $"grid-template-columns: repeat({_game.Cols}, 2rem);";
+
+    private string RemainingMinesDisplay => _game.RemainingMines.ToString("D3");
+    private string FlagCountDisplay => _game.FlagCount.ToString("D3");
+
+    private string StatusMessage => _game.IsWon
+        ? "Победа!"
+        : _game.IsGameOver
+            ? "Игра окончена"
+            : "Играйте";
+
+    private static MinesweeperGame CreateGame(string difficultyKey)
+    {
+        var level = Difficulties[difficultyKey];
+        return new MinesweeperGame(level.Rows, level.Cols, level.Mines);
+    }
+
+    private void StartNewGame()
+    {
+        _game = CreateGame(SelectedDifficulty);
+    }
+
+    private void OnCellClick(int row, int col)
+    {
+        _game.Reveal(row, col);
+    }
+
+    private void OnCellRightClick(MouseEventArgs _, int row, int col)
+    {
+        _game.ToggleFlag(row, col);
+    }
+
+    private static string GetCellClass(Cell cell)
+    {
+        if (cell.State == CellState.Hidden)
+        {
+            return "cell-hidden";
+        }
+
+        if (cell.State == CellState.Flagged)
+        {
+            return "cell-flagged";
+        }
+
+        if (cell.IsMine)
+        {
+            return "cell-mine";
+        }
+
+        return $"cell-revealed n{cell.AdjacentMines}";
+    }
+
+    private static string GetCellContent(Cell cell)
+    {
+        if (cell.State == CellState.Flagged)
+        {
+            return "🚩";
+        }
+
+        if (cell.State == CellState.Hidden)
+        {
+            return string.Empty;
+        }
+
+        if (cell.IsMine)
+        {
+            return "💣";
+        }
+
+        return cell.AdjacentMines > 0 ? cell.AdjacentMines.ToString() : string.Empty;
+    }
+}
