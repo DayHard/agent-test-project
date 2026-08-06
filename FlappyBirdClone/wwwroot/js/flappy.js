@@ -6,6 +6,7 @@
     const overlay = document.getElementById("overlay");
     const overlayTitle = document.getElementById("overlay-title");
     const overlayMessage = document.getElementById("overlay-message");
+    const statusBanner = document.getElementById("status-banner");
 
     const WIDTH = canvas.width;
     const HEIGHT = canvas.height;
@@ -33,9 +34,11 @@
         lastTime = performance.now();
         scoreEl.textContent = score;
         bestScoreEl.textContent = bestScore;
-        overlay.classList.add("visible");
+        overlay.classList.add("hidden");
+        overlay.classList.remove("visible");
         overlayTitle.textContent = "Flappy Bird";
         overlayMessage.textContent = "Нажми пробел или кликни по экрану, чтобы начать.";
+        statusBanner.textContent = "Нажми пробел или кликни по экрану, чтобы начать.";
     }
 
     function startGame() {
@@ -44,7 +47,9 @@
         }
 
         running = true;
+        overlay.classList.add("hidden");
         overlay.classList.remove("visible");
+        statusBanner.textContent = "Прыгай, чтобы не врезаться в трубы.";
     }
 
     function flap() {
@@ -169,9 +174,11 @@
 
         gameOver = true;
         running = false;
+        overlay.classList.remove("hidden");
         overlay.classList.add("visible");
         overlayTitle.textContent = "Поражение";
         overlayMessage.textContent = `Ты набрал ${score} очков. Нажми Enter, чтобы сыграть снова.`;
+        statusBanner.textContent = `Ты набрал ${score} очков. Нажми Enter, чтобы сыграть снова.`;
     }
 
     function loop(time) {

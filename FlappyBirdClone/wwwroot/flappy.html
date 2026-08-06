@@ -9,9 +9,12 @@
 <body>
     <main class="game-shell">
         <header class="game-header">
-            <div>
-                <p class="eyebrow">Мини-игра</p>
-                <h1>Flappy Bird</h1>
+            <div class="header-left">
+                <a class="back-link" href="index.html">← На главный экран</a>
+                <div>
+                    <p class="eyebrow">Мини-игра</p>
+                    <h1>Flappy Bird</h1>
+                </div>
             </div>
             <div class="scoreboard">
                 <span>Счёт: <strong id="score">0</strong></span>
@@ -21,7 +24,7 @@
 
         <section class="game-area">
             <canvas id="game-canvas" width="400" height="600" aria-label="Игровое поле Flappy Bird"></canvas>
-            <div id="overlay" class="overlay visible">
+            <div id="overlay" class="overlay hidden">
                 <div class="overlay-content">
                     <h2 id="overlay-title">Flappy Bird</h2>
                     <p id="overlay-message">Нажми пробел или кликни по экрану, чтобы начать.</p>
@@ -30,6 +33,7 @@
             </div>
         </section>
 
+        <p id="status-banner" class="status-banner">Нажми пробел или кликни по экрану, чтобы начать.</p>
         <p class="help">Кнопка Space, клик или Enter после проигрыша.</p>
     </main>
 

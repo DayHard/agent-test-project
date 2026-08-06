@@ -26,6 +26,12 @@ body {
     gap: 1rem;
 }
 
+.header-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
 .eyebrow {
     margin: 0 0 0.3rem;
     font-size: 0.8rem;
@@ -37,6 +43,24 @@ body {
 h1 {
     margin: 0;
     font-size: 2rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    color: #f4fdfd;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
 }
 
 .controls {
