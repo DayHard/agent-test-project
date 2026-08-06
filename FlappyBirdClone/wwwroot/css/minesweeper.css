@@ -1,0 +1,125 @@
+:root {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, #111814 0%, #213d2a 45%, #09110d 100%);
+    color: #eff9f0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-shell {
+    width: min(980px, calc(100% - 2rem));
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.3rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #93d99d;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+select,
+button {
+    border: 1px solid rgba(146, 217, 157, 0.26);
+    border-radius: 999px;
+    padding: 0.6rem 0.95rem;
+    background: rgba(6, 15, 10, 0.8);
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.9rem 1.25rem;
+    border-radius: 999px;
+    background: rgba(7, 16, 11, 0.8);
+    border: 1px solid rgba(146, 217, 157, 0.18);
+}
+
+.board-wrapper {
+    padding: 1rem;
+    border-radius: 24px;
+    background: rgba(2, 9, 6, 0.86);
+    border: 1px solid rgba(146, 217, 157, 0.2);
+    display: flex;
+    justify-content: center;
+}
+
+.board {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.cell {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #4b6f4c;
+    border-radius: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #26402a;
+    color: #eff9f0;
+    cursor: pointer;
+    font-weight: 700;
+    user-select: none;
+}
+
+.cell.hidden {
+    background: #26402a;
+}
+
+.cell.revealed {
+    background: #1c2d1f;
+}
+
+.cell.flagged {
+    background: #6e3b16;
+}
+
+.cell.mine {
+    background: #8f1d1d;
+}
+
+.help {
+    margin: 0;
+    text-align: center;
+    color: #bcdac1;
+}

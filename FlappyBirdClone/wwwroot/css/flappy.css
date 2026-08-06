@@ -1,0 +1,102 @@
+:root {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, #5bcff6 0%, #1b8ac2 40%, #0d2332 100%);
+    color: #fdfdfd;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: min(460px, calc(100% - 2rem));
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.3rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: #e7f7ff;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.scoreboard {
+    display: flex;
+    gap: 1rem;
+    font-size: 1rem;
+}
+
+.game-area {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: linear-gradient(180deg, #7dd8ff 0%, #d8f5ff 100%);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 19, 30, 0.5);
+    pointer-events: none;
+}
+
+.overlay.visible {
+    pointer-events: auto;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 1.5rem 2rem;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.overlay-content h2 {
+    margin: 0 0 0.45rem;
+}
+
+.overlay-content p {
+    margin: 0 0 1rem;
+    color: #d7f7ff;
+}
+
+.back-link {
+    color: #a7f0ff;
+    text-decoration: none;
+}
+
+.help {
+    margin: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.86);
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird</title>
+    <link rel="stylesheet" href="css/flappy.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">Мини-игра</p>
+                <h1>Flappy Bird</h1>
+            </div>
+            <div class="scoreboard">
+                <span>Счёт: <strong id="score">0</strong></span>
+                <span>Рекорд: <strong id="best-score">0</strong></span>
+            </div>
+        </header>
+
+        <section class="game-area">
+            <canvas id="game-canvas" width="400" height="600" aria-label="Игровое поле Flappy Bird"></canvas>
+            <div id="overlay" class="overlay visible">
+                <div class="overlay-content">
+                    <h2 id="overlay-title">Flappy Bird</h2>
+                    <p id="overlay-message">Нажми пробел или кликни по экрану, чтобы начать.</p>
+                    <a class="back-link" href="index.html">На главную</a>
+                </div>
+            </div>
+        </section>
+
+        <p class="help">Кнопка Space, клик или Enter после проигрыша.</p>
+    </main>
+
+    <script src="js/flappy.js"></script>
+</body>
+</html>

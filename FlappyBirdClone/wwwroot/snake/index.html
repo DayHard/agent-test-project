@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <main class="game-container">
+        <header class="game-header">
+            <h1>Snake</h1>
+            <div class="stats">
+                <span>Score: <strong id="score">0</strong></span>
+                <span>High Score: <strong id="high-score">0</strong></span>
+            </div>
+        </header>
+
+        <canvas id="game-canvas" width="400" height="400" aria-label="Snake game board"></canvas>
+
+        <p class="instructions">
+            Use arrow keys or WASD to move. Press Space to pause. Press Enter to restart after game over.
+        </p>
+
+        <div id="overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="overlay-title">Game Over</h2>
+                <p id="overlay-message">Press Enter to play again</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

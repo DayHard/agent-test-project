@@ -1,0 +1,81 @@
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at top, #1b4f37 0%, #09130d 55%, #030706 100%);
+    color: #f4fce3;
+}
+
+.menu-shell {
+    width: min(980px, calc(100% - 2rem));
+    padding: 2rem;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #93d99d;
+}
+
+h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.subtitle {
+    margin: 0;
+    color: #b8d9ba;
+    font-size: 1.05rem;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.game-card {
+    display: block;
+    padding: 1.5rem;
+    border: 1px solid rgba(146, 217, 157, 0.25);
+    border-radius: 20px;
+    background: rgba(5, 14, 9, 0.72);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #93d99d;
+}
+
+.game-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.game-card p {
+    margin: 0;
+    color: #c7e9c2;
+    line-height: 1.55;
+}

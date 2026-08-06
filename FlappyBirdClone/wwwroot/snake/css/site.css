@@ -1,0 +1,84 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at top, #1a472a 0%, #0d1f14 55%, #050a07 100%);
+    color: #e8f5e9;
+}
+
+.game-container {
+    position: relative;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.game-header {
+    margin-bottom: 1rem;
+}
+
+.game-header h1 {
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.stats {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+#game-canvas {
+    display: block;
+    margin: 0 auto;
+    border: 3px solid #4caf50;
+    border-radius: 8px;
+    background-color: #0a140d;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.instructions {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #a5d6a7;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 10, 7, 0.72);
+    border-radius: 8px;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: #13261a;
+    border: 2px solid #4caf50;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    min-width: 220px;
+}
+
+.overlay-content h2 {
+    margin-bottom: 0.5rem;
+}
+
+.overlay-content p {
+    color: #c8e6c9;
+}
